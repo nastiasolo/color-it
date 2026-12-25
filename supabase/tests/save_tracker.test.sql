@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(17);
+select plan(19);
 
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-00000000000a', 'a@example.com'),
@@ -30,8 +30,10 @@ select public.save_tracker('10000000-0000-0000-0000-000000000001', 'Coffee', '[
   array['20000000-0000-0000-0000-000000000001', '20000000-0000-0000-0000-000000000002']::uuid[]);
 select is((select label from public.options where archived_at is null), 'Lots', 'an option is renamed');
 select ok((select archived_at is not null from public.options where id = '20000000-0000-0000-0000-000000000001'), 'a used option is archived');
-select is((select count(*) from public.options where id = '20000000-0000-0000-0000-000000000002'), 0::bigint, 'an unused option is deleted');
-select is((select option_id from public.marks), '20000000-0000-0000-0000-000000000001'::uuid, 'the mark keeps its archived option');
+select is((select array_agg(o.used order by o.id) from public.options o where o.archived_at is not null), array[true, false], 'a removed option knows whether any day uses it');
+select lives_ok($$insert into public.marks values ('10000000-0000-0000-0000-000000000001', '2026-03-06', '20000000-0000-0000-0000-000000000002', now())$$, 'a day coloured offline with a removed option is accepted');
+select ok((select o.used from public.options o where o.id = '20000000-0000-0000-0000-000000000002'), 'that option then counts as used');
+select is((select option_id from public.marks where day = '2026-03-05'), '20000000-0000-0000-0000-000000000001'::uuid, 'the mark keeps its archived option');
 
 select public.save_tracker('10000000-0000-0000-0000-000000000001', 'Coffee', '[
   {"id":"20000000-0000-0000-0000-000000000001","label":"1 cup","color":"#a03a35"}]');

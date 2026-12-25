@@ -3,6 +3,7 @@ import { Link, useLocation } from 'wouter';
 import { type Day, formatDay } from './calendar';
 import { useSetMark, useYearMarks } from './marks';
 import { Swatch } from './Swatch';
+import { SyncStatus } from './SyncStatus';
 import { type Tracker, optionsById } from './trackers';
 import { YearGrid } from './YearGrid';
 
@@ -11,7 +12,7 @@ export const FIRST_YEAR = 2000;
 export function TrackerPage({ tracker, year, today }: { tracker: Tracker; year: number; today: Day }) {
   const [, navigate] = useLocation();
   const { marksOf, failed: loadFailed, retry } = useYearMarks(year);
-  const { setMark, failed: markFailed } = useSetMark();
+  const setMark = useSetMark();
   const [picked, setPicked] = useState<Day | null>(null);
   const sheet = useRef<HTMLDialogElement>(null);
 
@@ -46,6 +47,7 @@ export function TrackerPage({ tracker, year, today }: { tracker: Tracker; year: 
           Edit
         </Link>
       </nav>
+      <SyncStatus />
       <h1>{tracker.name}</h1>
 
       <ul className="legend">
@@ -113,11 +115,6 @@ export function TrackerPage({ tracker, year, today }: { tracker: Tracker; year: 
         </div>
       </dialog>
 
-      {markFailed && (
-        <p className="notice" role="alert">
-          Couldn't save that day. Check your connection and try again.
-        </p>
-      )}
     </main>
   );
 }

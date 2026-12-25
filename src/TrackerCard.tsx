@@ -1,7 +1,7 @@
 import { type ReactNode, useCallback, useMemo } from 'react';
 import { Link } from 'wouter';
 import type { Day } from './calendar';
-import type { Marks } from './marks';
+import type { Marks } from './marksCache';
 import { MiniYear } from './MiniYear';
 import { Swatch } from './Swatch';
 import { type Tracker, optionsById } from './trackers';

@@ -14,7 +14,8 @@ export interface Tracker {
   name: string;
   archived: boolean;
   legend: Option[];
-  archivedOptions: Option[];
+  /** `used` is false when no day shows it, as far as the server knows. */
+  archivedOptions: (Option & { used: boolean })[];
 }
 
 export interface TrackerDraft {
@@ -35,22 +36,20 @@ export function optionsById(tracker: Tracker): Map<string, Option> {
 async function fetchTrackers(): Promise<Tracker[]> {
   const { data, error } = await supabase
     .from('trackers')
-    .select('id, name, archived_at, options (id, label, color, position, archived_at)')
+    .select('id, name, archived_at, options (id, label, color, position, archived_at, used)')
     .order('position')
     .order('created_at')
     .order('position', { referencedTable: 'options' });
   if (error) throw error;
   return data.map((t) => {
-    const pick = (archived: boolean) =>
-      t.options
-        .filter((o) => (o.archived_at !== null) === archived)
-        .map(({ id, label, color }) => ({ id, label, color }));
     return {
       id: t.id,
       name: t.name,
       archived: t.archived_at !== null,
-      legend: pick(false),
-      archivedOptions: pick(true),
+      legend: t.options.filter((o) => !o.archived_at).map(({ id, label, color }) => ({ id, label, color })),
+      archivedOptions: t.options
+        .filter((o) => o.archived_at)
+        .map(({ id, label, color, used }) => ({ id, label, color, used: used === true })),
     };
   });
 }

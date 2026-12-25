@@ -1,6 +1,7 @@
 import { Link } from 'wouter';
-import { useSetMark, useYearMarks } from './marks';
+import { usePrepareNextYear, useSetMark, useYearMarks } from './marks';
 import { SortableList } from './SortableList';
+import { SyncStatus } from './SyncStatus';
 import { TrackerCard } from './TrackerCard';
 import { type Tracker, useReorderTrackers } from './trackers';
 import { useToday } from './useToday';
@@ -8,7 +9,8 @@ import { useToday } from './useToday';
 export function Home({ trackers }: { trackers: Tracker[] }) {
   const today = useToday();
   const { marksOf, failed: loadFailed, retry } = useYearMarks(Number(today.slice(0, 4)));
-  const { setMark, failed: markFailed } = useSetMark();
+  usePrepareNextYear(today);
+  const setMark = useSetMark();
   const { reorder, isError: orderFailed } = useReorderTrackers();
   const active = trackers.filter((t) => !t.archived);
 
@@ -20,6 +22,7 @@ export function Home({ trackers }: { trackers: Tracker[] }) {
           Settings
         </Link>
       </header>
+      <SyncStatus />
 
       {loadFailed && active.length > 0 && (
         <div className="load-error" role="alert">
@@ -49,9 +52,9 @@ export function Home({ trackers }: { trackers: Tracker[] }) {
         New tracker
       </Link>
 
-      {(markFailed || orderFailed) && (
+      {orderFailed && (
         <p className="notice" role="alert">
-          {markFailed ? "Couldn't save that day." : "Couldn't save the new order."} Check your connection and try again.
+          Couldn't save the new order. Check your connection and try again.
         </p>
       )}
     </main>

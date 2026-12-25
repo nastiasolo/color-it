@@ -51,9 +51,9 @@ isOneToOne: false
                   ]
                 },"options": {
                   Row: {
-                    "archived_at": string | null,"color": string,"created_at": string,"id": string,"label": string,"position": number,"tracker_id": string
+                    "archived_at": string | null,"color": string,"created_at": string,"id": string,"label": string,"position": number,"tracker_id": string,"used": boolean | null
                   }
-                  ComputedFields: never
+                  ComputedFields: "used"
                   Insert: {
                     "archived_at"?: string | null,"color": string,"created_at"?: string,"id"?: string,"label": string,"position"?: number,"tracker_id": string
                   }
@@ -99,6 +99,9 @@ isOneToOne: false
                            },
 "save_tracker":
 { Args: { "p_create"?: boolean,"p_id": string,"p_name": string,"p_options": Json,"p_removed"?: (string)[] }; Returns: undefined
+                           },
+"used":
+{ Args: { "": Database["public"]['Tables']["options"]['Row'] }; Returns: { error: true } & "the function public.used with parameter or with a single unnamed json/jsonb parameter, but no matches were found in the schema cache"
                            }
           }
           Enums: {

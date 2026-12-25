@@ -12,7 +12,7 @@ export function EditTracker({ tracker }: { tracker: Tracker }) {
       <TrackerForm
         title="Edit tracker"
         submitLabel="Save"
-        initial={tracker}
+        initial={{ ...tracker, archivedOptions: tracker.archivedOptions.filter((o) => o.used) }}
         create={false}
         cancelHref={page}
         onSaved={() => navigate(page, { replace: true })}

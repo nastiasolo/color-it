@@ -29,7 +29,7 @@ One calendar year of a Tracker, with months as columns and days of the month as 
 _Avoid_: Calendar, table, year tracker
 
 **Archived Option**:
-An Option that can no longer be chosen for new Marks but still colours the existing Marks that use it. An Option with no Marks is deleted rather than archived.
+An Option that can no longer be chosen for new Marks but still colours the existing Marks that use it. An Option removed before any Mark uses it disappears, unless a Mark made offline with it arrives later.
 _Avoid_: Deleted option, hidden option
 
 **Archived Tracker**:

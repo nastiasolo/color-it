@@ -1,27 +1,52 @@
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { createAsyncStoragePersister } from '@tanstack/query-async-storage-persister';
+import { QueryClient } from '@tanstack/react-query';
+import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client';
 import { useEffect, useState } from 'react';
 import { Redirect, Route, Switch, useLocation } from 'wouter';
+import { cacheStorage, openCache } from './cache';
 import { EditTracker } from './EditTracker';
 import { Home } from './Home';
 import { ChooseTemplate, NewTracker } from './NewTracker';
+import { Outbox, OutboxContext } from './outbox';
+import type { Person } from './session';
 import { Settings } from './Settings';
 import { FIRST_YEAR, TrackerPage } from './TrackerPage';
 import { useTrackers } from './trackers';
 import { useToday } from './useToday';
 
-/** Give it a key per person, so one account never sees another's cached data. */
-export function SignedIn({ email }: { email: string }) {
-  const [client] = useState(
-    () =>
-      new QueryClient({
-        // Fail with a message when offline instead of waiting silently.
-        defaultOptions: { queries: { networkMode: 'always' }, mutations: { networkMode: 'always' } },
-      }),
-  );
+/** Change this when the shape of cached data changes, so old copies are dropped. */
+const CACHE_VERSION = '1';
+
+function createStores(personId: string) {
+  openCache();
+  const client = new QueryClient({
+    defaultOptions: {
+      // Try even when the browser says it is offline: cached data shows meanwhile, and changes fail with a message.
+      queries: { networkMode: 'always', refetchOnReconnect: true, gcTime: Infinity },
+      mutations: { networkMode: 'always' },
+    },
+  });
+  const persister = createAsyncStoragePersister({
+    storage: cacheStorage,
+    key: `color-it:cache:${personId}`,
+  });
+  return { client, persister, outbox: new Outbox(personId, client) };
+}
+
+/** Give it a key per person, so one account never sees another's data. */
+export function SignedIn({ person }: { person: Person }) {
+  const [{ client, persister, outbox }] = useState(() => createStores(person.id));
+  useEffect(() => outbox.start(), [outbox]);
+
   return (
-    <QueryClientProvider client={client}>
-      <Screens email={email} />
-    </QueryClientProvider>
+    <PersistQueryClientProvider
+      client={client}
+      persistOptions={{ persister, maxAge: Infinity, buster: CACHE_VERSION }}
+    >
+      <OutboxContext value={outbox}>
+        <Screens email={person.email} />
+      </OutboxContext>
+    </PersistQueryClientProvider>
   );
 }
 

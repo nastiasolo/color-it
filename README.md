@@ -15,6 +15,17 @@ pnpm dev        # http://localhost:5173
 
 Sign-in codes are not really emailed: read them at http://127.0.0.1:54424.
 
+## Try it offline
+
+Offline use needs the built app, not the dev server:
+
+```bash
+pnpm build
+pnpm preview    # http://localhost:4173
+```
+
+Open it once, then stop the server or turn off the network. Phones allow installing only over HTTPS, so that works after publishing.
+
 ## Checks
 
 ```bash

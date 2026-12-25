@@ -1,5 +1,7 @@
 import { useRef, useState } from 'react';
-import { Link } from 'wouter';
+import { Link, useLocation } from 'wouter';
+import { isAppleTouch, isInstalled, useInstall } from './install';
+import { useOutbox } from './outbox';
 import { supabase } from './supabase';
 import { type Tracker, useArchiveTracker, useDeleteTracker } from './trackers';
 
@@ -8,6 +10,9 @@ export function Settings({ email, trackers }: { email: string; trackers: Tracker
   const restore = useArchiveTracker();
   const remove = useDeleteTracker();
   const [deleting, setDeleting] = useState<Tracker | null>(null);
+  const [, navigate] = useLocation();
+  const install = useInstall();
+  const unsynced = useOutbox().changes.length;
   const [signOutFailed, setSignOutFailed] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
 
@@ -15,6 +20,8 @@ export function Settings({ email, trackers }: { email: string; trackers: Tracker
     // Only this device: other phones and laptops stay signed in.
     const { error } = await supabase.auth.signOut({ scope: 'local' });
     setSignOutFailed(error !== null);
+    // So the next sign-in starts on the home screen.
+    if (!error) navigate('/', { replace: true });
   };
 
   return (
@@ -67,9 +74,28 @@ export function Settings({ email, trackers }: { email: string; trackers: Tracker
         )}
       </section>
 
+      {!isInstalled() && (install || isAppleTouch()) && (
+        <section className="field" aria-labelledby="install-title">
+          <h2 id="install-title">Put Color It on your home screen</h2>
+          {install ? (
+            <button type="button" className="secondary" onClick={install}>
+              Install
+            </button>
+          ) : (
+            <p className="hint">In Safari, tap Share, then Add to Home Screen. You'll sign in once more there.</p>
+          )}
+        </section>
+      )}
+
       <section className="field" aria-labelledby="account-title">
         <h2 id="account-title">Account</h2>
         <p className="hint">Signed in as {email}</p>
+        {unsynced > 0 && (
+          <p className="hint">
+            {unsynced === 1 ? "1 day hasn't" : `${unsynced} days haven't`} synced yet. If you sign out now, they'll sync
+            the next time you sign in on this device.
+          </p>
+        )}
         <button type="button" className="secondary" onClick={signOut}>
           Sign out
         </button>
