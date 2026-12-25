@@ -5,7 +5,9 @@ import { EditTracker } from './EditTracker';
 import { Home } from './Home';
 import { ChooseTemplate, NewTracker } from './NewTracker';
 import { Settings } from './Settings';
+import { FIRST_YEAR, TrackerPage } from './TrackerPage';
 import { useTrackers } from './trackers';
+import { useToday } from './useToday';
 
 /** Give it a key per person, so one account never sees another's cached data. */
 export function SignedIn({ email }: { email: string }) {
@@ -25,11 +27,14 @@ export function SignedIn({ email }: { email: string }) {
 
 function Screens({ email }: { email: string }) {
   const [location] = useLocation();
+  const today = useToday();
   const { data: trackers, isError, refetch } = useTrackers();
 
+  // Changing the year keeps the place on the page.
+  const screen = location.replace(/\/\d{4}$/, '');
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, [location]);
+  }, [screen]);
 
   if (!trackers) {
     return (
@@ -61,6 +66,18 @@ function Screens({ email }: { email: string }) {
         {({ id }) => {
           const tracker = trackers.find((t) => t.id === id && !t.archived);
           return tracker ? <EditTracker key={id} tracker={tracker} /> : <Redirect to="/" replace />;
+        }}
+      </Route>
+      <Route path="/trackers/:id/:year?">
+        {({ id, year: param }) => {
+          const tracker = trackers.find((t) => t.id === id && !t.archived);
+          const thisYear = Number(today.slice(0, 4));
+          const year = param === undefined ? thisYear : Number(param);
+          if (!tracker) return <Redirect to="/" replace />;
+          if (!Number.isInteger(year) || year < FIRST_YEAR || year > thisYear) {
+            return <Redirect to={`/trackers/${id}`} replace />;
+          }
+          return <TrackerPage key={id} tracker={tracker} year={year} today={today} />;
         }}
       </Route>
       <Route path="/settings">

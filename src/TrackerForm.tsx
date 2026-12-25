@@ -11,10 +11,11 @@ interface Props {
   submitLabel: string;
   initial: { id: string; name: string; legend: Option[]; archivedOptions: Option[] };
   create: boolean;
+  cancelHref: string;
   onSaved: () => void;
 }
 
-export function TrackerForm({ title, submitLabel, initial, create, onSaved }: Props) {
+export function TrackerForm({ title, submitLabel, initial, create, cancelHref, onSaved }: Props) {
   const [name, setName] = useState(initial.name);
   const [legend, setLegend] = useState(initial.legend);
   const [archived, setArchived] = useState(initial.archivedOptions);
@@ -68,7 +69,7 @@ export function TrackerForm({ title, submitLabel, initial, create, onSaved }: Pr
     <form className="tracker-form" onSubmit={submit} noValidate>
       <header className="bar">
         <h1>{title}</h1>
-        <Link href="/" className="quiet">
+        <Link href={cancelHref} className="quiet">
           Cancel
         </Link>
       </header>

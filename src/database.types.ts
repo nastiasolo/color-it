@@ -89,7 +89,12 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "reorder_trackers":
+            "marks_in_year":
+{ Args: { "p_year": number }; Returns: {
+              "marks": Json,"tracker_id": string
+            }[]
+                           },
+"reorder_trackers":
 { Args: { "p_ids": (string)[] }; Returns: undefined
                            },
 "save_tracker":

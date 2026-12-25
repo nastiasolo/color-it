@@ -21,8 +21,8 @@ export function ChooseTemplate() {
       <ul className="cards">
         {TEMPLATES.map((t) => (
           <li key={t.slug}>
-            <Link href={`/new/${t.slug}`} className="card">
-              <span className="card-name">{t.name}</span>
+            <Link href={`/new/${t.slug}`} className="template">
+              <span className="template-name">{t.name}</span>
               <span className="swatches">
                 {t.legend.map((o) => (
                   <Swatch key={o.label} color={o.color} />
@@ -55,6 +55,7 @@ export function NewTracker({ slug }: { slug: string }) {
         submitLabel="Create tracker"
         initial={initial}
         create
+        cancelHref="/new"
         onSaved={() => navigate('/', { replace: true })}
       />
     </main>

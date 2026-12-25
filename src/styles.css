@@ -27,10 +27,8 @@ main {
 
 h1 { margin: 0; font-size: 1.75rem; font-weight: 750; line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; overflow-wrap: anywhere; }
 
-.year-label { margin: 4px 0 0; color: var(--muted); }
-
-.legend { list-style: none; margin: 16px 0 12px; padding: 0 0 0 5px; display: grid; gap: 2px; font-size: 0.9375rem; }
-.legend li { display: flex; align-items: center; gap: 8px; }
+.legend { list-style: none; margin: 16px 0 12px; padding: 0; display: grid; gap: 2px; font-size: 0.9375rem; }
+.legend li { display: flex; align-items: center; gap: 8px; margin-left: -3px; overflow-wrap: anywhere; }
 
 .swatch { flex: none; }
 
@@ -78,7 +76,6 @@ h1 { margin: 0; font-size: 1.75rem; font-weight: 750; line-height: 1.12; letter-
 .sheet h2 { margin: 0 8px 10px; font-size: 1.125rem; font-weight: 650; }
 .sheet .choice { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 6px 8px; border: 0; border-radius: 8px; background: none; text-align: left; cursor: pointer; }
 .sheet .choice[aria-pressed='true'] { background: #eee6d6; font-weight: 600; }
-.sheet .clear { margin-top: 6px; color: var(--muted); }
 
 .auth { min-height: 100dvh; display: grid; align-content: center; gap: 24px; padding-inline: 24px; }
 .auth h1 { font-size: 2.5rem; }
@@ -125,15 +122,28 @@ h2 { margin: 0; font-size: 1.0625rem; font-weight: 650; }
 
 .cards { list-style: none; margin: 0 0 20px; padding: 0; }
 .cards li { border-bottom: 1px solid var(--rule); background: var(--paper); }
-.card-row { display: flex; align-items: center; }
-.card { display: grid; gap: 6px; flex: 1; min-width: 0; padding: 16px 0; color: inherit; text-decoration: none; }
-.card-name { font-size: 1.125rem; font-weight: 650; line-height: 1.25; overflow-wrap: anywhere; }
+/* The name's link covers the card; the colour buttons and the handle sit above it. */
+.card { position: relative; display: flex; gap: 16px; padding: 18px 0; }
+.card-body { flex: 1; min-width: 0; }
+.card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 4px; }
+.card-name { color: inherit; font-size: 1.125rem; font-weight: 650; line-height: 1.25; text-decoration: none; overflow-wrap: anywhere; }
+.card-name::after { content: ''; position: absolute; inset: 0; }
+.card .handle { position: relative; z-index: 1; margin: -11px 0 -11px 0; }
+.card .hint { margin: 4px 0 8px; }
+.mini-year { flex: none; }
+
+.today-options { display: flex; flex-wrap: wrap; margin-left: -6px; }
+.today-options button { position: relative; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 8px; background: none; cursor: pointer; }
+.today-options button:disabled { cursor: default; opacity: 0.5; }
+.today-options button[aria-pressed='true'] { box-shadow: inset 0 0 0 2px var(--ink); }
+
+.template { display: grid; gap: 6px; padding: 16px 0; color: inherit; text-decoration: none; }
+.template-name { font-size: 1.125rem; font-weight: 650; line-height: 1.25; }
 .swatches { display: flex; flex-wrap: wrap; margin-left: -3px; }
 .dragging { position: relative; z-index: 2; box-shadow: 0 6px 20px rgb(43 39 36 / 0.18); }
 
 .handle, .icon { display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--muted); cursor: pointer; }
 .handle { cursor: grab; touch-action: none; }
-.cards .handle { margin-right: -12px; }
 
 .field { display: grid; gap: 10px; margin-bottom: 28px; }
 .field label { font-weight: 650; }
@@ -162,3 +172,24 @@ h2 { margin: 0; font-size: 1.0625rem; font-weight: 650; }
 
 .custom-color { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 10px; border-radius: 8px; font-weight: 600; cursor: pointer; }
 .custom-color input { width: 40px; height: 36px; padding: 0; border: 1px solid var(--ink); border-radius: 4px; background: none; cursor: pointer; }
+
+.back { margin-left: -8px; }
+nav.bar { margin-bottom: 8px; }
+.year { margin-left: -8px; }
+.year-nav { display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 1.125rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+.icon:disabled { opacity: 0.3; cursor: default; }
+.choices { display: grid; margin: 0 -8px; }
+.load-error { display: grid; gap: 12px; margin: 12px 0 20px; }
+
+.notice {
+  position: fixed;
+  inset: auto 16px calc(16px + env(safe-area-inset-bottom));
+  z-index: 3;
+  max-width: 448px;
+  margin: 0 auto;
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: var(--error);
+  color: var(--paper);
+  line-height: 1.4;
+}

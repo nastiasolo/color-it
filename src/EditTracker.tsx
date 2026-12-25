@@ -5,17 +5,24 @@ import { type Tracker, useArchiveTracker } from './trackers';
 export function EditTracker({ tracker }: { tracker: Tracker }) {
   const [, navigate] = useLocation();
   const archive = useArchiveTracker();
-  const leave = () => navigate('/', { replace: true });
+  const page = `/trackers/${tracker.id}`;
 
   return (
     <main>
-      <TrackerForm title="Edit tracker" submitLabel="Save" initial={tracker} create={false} onSaved={leave} />
+      <TrackerForm
+        title="Edit tracker"
+        submitLabel="Save"
+        initial={tracker}
+        create={false}
+        cancelHref={page}
+        onSaved={() => navigate(page, { replace: true })}
+      />
       <div className="archive">
         <button
           type="button"
           className="secondary"
           disabled={archive.isPending}
-          onClick={() => archive.mutate({ id: tracker.id, archived: true }, { onSuccess: leave })}
+          onClick={() => archive.mutate({ id: tracker.id, archived: true }, { onSuccess: () => navigate('/', { replace: true }) })}
         >
           Archive tracker
         </button>

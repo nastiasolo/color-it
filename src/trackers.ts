@@ -27,6 +27,11 @@ export interface TrackerDraft {
 
 const KEY = ['trackers'];
 
+/** Every Option a Mark may use, archived ones included. */
+export function optionsById(tracker: Tracker): Map<string, Option> {
+  return new Map([...tracker.legend, ...tracker.archivedOptions].map((o) => [o.id, o]));
+}
+
 async function fetchTrackers(): Promise<Tracker[]> {
   const { data, error } = await supabase
     .from('trackers')

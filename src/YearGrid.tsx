@@ -9,10 +9,12 @@ interface Props {
   today: Day;
   colorOf: (day: Day) => string | undefined;
   labelOf: (day: Day) => string | undefined;
+  /** True while the Marks are not known yet. */
+  disabled: boolean;
   onPick: (day: Day) => void;
 }
 
-export function YearGrid({ year, today, colorOf, labelOf, onPick }: Props) {
+export function YearGrid({ year, today, colorOf, labelOf, disabled, onPick }: Props) {
   const body = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const [width, setWidth] = useState(0);
@@ -99,7 +101,7 @@ export function YearGrid({ year, today, colorOf, labelOf, onPick }: Props) {
                 <button
                   key={day}
                   type="button"
-                  disabled={day > today}
+                  disabled={disabled || day > today}
                   aria-current={day === today ? 'date' : undefined}
                   aria-label={`${formatDay(day)}: ${labelOf(day) ?? 'empty'}`}
                   onClick={() => onPick(day)}
