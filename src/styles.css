@@ -27,9 +27,9 @@ main {
 
 h1 { margin: 0; font-size: 1.75rem; font-weight: 750; line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; overflow-wrap: anywhere; }
 
-/* Tracker names look written by hand. The font has one weight, and its letters join, so no letter spacing. */
-.tracker-name { font-family: 'Great Vibes', 'Onest Variable', cursive; font-weight: 400; letter-spacing: normal; }
-h1.tracker-name { font-size: 2.75rem; line-height: 1.15; }
+/* Tracker names look written by hand. */
+.tracker-name { font-family: 'Caveat Variable', 'Onest Variable', cursive; font-weight: 600; letter-spacing: normal; }
+h1.tracker-name { font-size: 2.75rem; line-height: 1; }
 
 .legend { list-style: none; margin: 16px 0 12px; padding: 0; display: grid; gap: 2px; font-size: 0.9375rem; }
 .legend li { display: flex; align-items: center; gap: 8px; margin-left: -3px; overflow-wrap: anywhere; }
@@ -130,7 +130,7 @@ h2 { margin: 0; font-size: 1.0625rem; font-weight: 650; }
 .card { position: relative; display: flex; gap: 16px; padding: 18px 0; }
 .card-body { flex: 1; min-width: 0; }
 .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 4px; }
-.card-name { color: inherit; font-size: 1.75rem; line-height: 1.15; text-decoration: none; overflow-wrap: anywhere; }
+.card-name { color: inherit; font-size: 1.75rem; line-height: 1.05; text-decoration: none; overflow-wrap: anywhere; }
 .card-name::after { content: ''; position: absolute; inset: 0; }
 .card .handle { position: relative; z-index: 1; margin: -11px 0 -11px 0; }
 .card .hint { margin: 4px 0 8px; }
@@ -142,7 +142,7 @@ h2 { margin: 0; font-size: 1.0625rem; font-weight: 650; }
 .today-options button[aria-pressed='true'] { box-shadow: inset 0 0 0 2px var(--ink); }
 
 .template { display: grid; gap: 6px; padding: 16px 0; color: inherit; text-decoration: none; }
-.template-name { font-size: 1.875rem; line-height: 1.2; overflow-wrap: anywhere; }
+.template-name { font-size: 1.875rem; line-height: 1.1; overflow-wrap: anywhere; }
 .swatches { display: flex; flex-wrap: wrap; margin-left: -3px; }
 .dragging { position: relative; z-index: 2; box-shadow: 0 6px 20px rgb(43 39 36 / 0.18); }
 
