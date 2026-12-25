@@ -92,6 +92,9 @@ export class Outbox {
     void this.send();
   };
 
+  /** Forgets every waiting tap, for when the account itself is deleted. */
+  discard = () => this.write([]);
+
   subscribe = (listener: () => void) => {
     this.listeners.add(listener);
     return () => void this.listeners.delete(listener);
@@ -189,5 +192,5 @@ export function useOutbox() {
   const outbox = useContext(OutboxContext);
   if (!outbox) throw new Error('OutboxContext is missing');
   const state = useSyncExternalStore(outbox.subscribe, outbox.getState);
-  return { ...state, add: outbox.add };
+  return { ...state, add: outbox.add, discard: outbox.discard };
 }

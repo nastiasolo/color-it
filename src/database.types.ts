@@ -89,7 +89,10 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "marks_in_year":
+            "delete_account":
+{ Args: Record<PropertyKey, never>; Returns: undefined
+                           },
+"marks_in_year":
 { Args: { "p_year": number }; Returns: {
               "marks": Json,"tracker_id": string
             }[]

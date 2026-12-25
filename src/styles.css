@@ -212,3 +212,7 @@ nav.bar { margin-bottom: 8px; }
   color: var(--paper);
 }
 .update button { min-height: 44px; padding: 0 14px; border: 0; border-radius: 6px; background: var(--paper); color: var(--ink); font-weight: 600; cursor: pointer; }
+
+.story-preview { display: grid; place-items: center; height: min(52dvh, 480px); }
+.story-preview img { width: auto; height: 100%; min-height: 0; border: 1px solid var(--rule); border-radius: 8px; }
+.delete-account { justify-self: center; color: var(--error); }

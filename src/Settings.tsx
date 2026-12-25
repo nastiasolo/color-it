@@ -1,5 +1,7 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { Link, useLocation } from 'wouter';
+import { ConfirmSheet } from './ConfirmSheet';
+import { DeleteAccount } from './DeleteAccount';
 import { isAppleTouch, isInstalled, useInstall } from './install';
 import { useOutbox } from './outbox';
 import { supabase } from './supabase';
@@ -14,7 +16,6 @@ export function Settings({ email, trackers }: { email: string; trackers: Tracker
   const install = useInstall();
   const unsynced = useOutbox().changes.length;
   const [signOutFailed, setSignOutFailed] = useState(false);
-  const dialog = useRef<HTMLDialogElement>(null);
 
   const signOut = async () => {
     // Only this device: other phones and laptops stay signed in.
@@ -58,7 +59,6 @@ export function Settings({ email, trackers }: { email: string; trackers: Tracker
                   onClick={() => {
                     remove.reset();
                     setDeleting(t);
-                    dialog.current?.showModal();
                   }}
                 >
                   Delete
@@ -104,30 +104,21 @@ export function Settings({ email, trackers }: { email: string; trackers: Tracker
             Couldn't sign out. Try again.
           </p>
         )}
+        <DeleteAccount />
       </section>
 
-      <dialog ref={dialog} className="sheet" aria-labelledby="delete-title">
-        <div className="sheet-inner">
-          <h2 id="delete-title">Delete “{deleting?.name}” forever?</h2>
-          <p>All its colored days will be erased. You can't undo this.</p>
-          {remove.isError && (
-            <p className="error" role="alert">
-              Couldn't delete. Check your connection and try again.
-            </p>
-          )}
-          <button
-            type="button"
-            className="primary danger"
-            disabled={remove.isPending}
-            onClick={() => deleting && remove.mutate(deleting.id, { onSuccess: () => dialog.current?.close() })}
-          >
-            {remove.isPending ? 'Deleting…' : 'Delete forever'}
-          </button>
-          <button type="button" className="secondary" autoFocus onClick={() => dialog.current?.close()}>
-            Keep it
-          </button>
-        </div>
-      </dialog>
+      {deleting && (
+        <ConfirmSheet
+          title={`Delete “${deleting.name}” forever?`}
+          confirmLabel="Delete forever"
+          busy={remove.isPending}
+          error={remove.isError ? "Couldn't delete. Check your connection and try again." : null}
+          onConfirm={() => remove.mutate(deleting.id, { onSuccess: () => setDeleting(null) })}
+          onClose={() => setDeleting(null)}
+        >
+          All its colored days will be erased. You can't undo this.
+        </ConfirmSheet>
+      )}
     </main>
   );
 }

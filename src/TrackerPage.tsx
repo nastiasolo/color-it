@@ -2,6 +2,7 @@ import { useCallback, useMemo, useRef, useState } from 'react';
 import { Link, useLocation } from 'wouter';
 import { type Day, formatDay } from './calendar';
 import { useSetMark, useYearMarks } from './marks';
+import { ShareSheet } from './ShareSheet';
 import { Swatch } from './Swatch';
 import { SyncStatus } from './SyncStatus';
 import { type Tracker, optionsById } from './trackers';
@@ -14,6 +15,7 @@ export function TrackerPage({ tracker, year, today }: { tracker: Tracker; year: 
   const { marksOf, failed: loadFailed, retry } = useYearMarks(year);
   const setMark = useSetMark();
   const [picked, setPicked] = useState<Day | null>(null);
+  const [sharing, setSharing] = useState(false);
   const sheet = useRef<HTMLDialogElement>(null);
 
   const marks = marksOf?.(tracker.id);
@@ -43,9 +45,14 @@ export function TrackerPage({ tracker, year, today }: { tracker: Tracker; year: 
         <Link href="/" className="quiet back">
           All trackers
         </Link>
-        <Link href={`/trackers/${tracker.id}/edit`} className="quiet">
-          Edit
-        </Link>
+        <div>
+          <button type="button" className="quiet" disabled={!marks} onClick={() => setSharing(true)}>
+            Share
+          </button>
+          <Link href={`/trackers/${tracker.id}/edit`} className="quiet">
+            Edit
+          </Link>
+        </div>
       </nav>
       <SyncStatus />
       <h1>{tracker.name}</h1>
@@ -114,6 +121,8 @@ export function TrackerPage({ tracker, year, today }: { tracker: Tracker; year: 
           )}
         </div>
       </dialog>
+
+      {sharing && <ShareSheet story={{ name: tracker.name, year, legend, colorOf }} onClose={() => setSharing(false)} />}
 
     </main>
   );

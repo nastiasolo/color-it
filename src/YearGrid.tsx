@@ -1,8 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { type Day, MONTHS, daysInMonth, formatDay, toDay } from './calendar';
-import { paintMark } from './marker';
-
-const LINE = '#2b2724';
+import { drawYear } from './drawYear';
 
 interface Props {
   year: number;
@@ -42,37 +40,7 @@ export function YearGrid({ year, today, colorOf, labelOf, disabled, onPick }: Pr
     ctx.scale(scale, scale);
     ctx.translate(pad, pad);
 
-    ctx.strokeStyle = LINE;
-    ctx.lineWidth = 0.8;
-    ctx.beginPath();
-    for (let c = 0; c <= 12; c++) {
-      ctx.moveTo(c * cell, 0);
-      ctx.lineTo(c * cell, height);
-    }
-    for (let r = 0; r <= 31; r++) {
-      ctx.moveTo(0, r * cell);
-      ctx.lineTo(width, r * cell);
-    }
-    for (let m = 1; m <= 12; m++) {
-      for (let d = daysInMonth(year, m) + 1; d <= 31; d++) {
-        const x = (m - 1) * cell;
-        const y = (d - 1) * cell;
-        const inset = cell * 0.2;
-        ctx.moveTo(x + inset, y + inset);
-        ctx.lineTo(x + cell - inset, y + cell - inset);
-        ctx.moveTo(x + cell - inset, y + inset);
-        ctx.lineTo(x + inset, y + cell - inset);
-      }
-    }
-    ctx.stroke();
-
-    for (let m = 1; m <= 12; m++) {
-      for (let d = 1; d <= daysInMonth(year, m); d++) {
-        const day = toDay(year, m, d);
-        const color = colorOf(day);
-        if (color) paintMark(ctx, { x: (m - 1) * cell, y: (d - 1) * cell, w: cell, h: cell }, color, day);
-      }
-    }
+    drawYear(ctx, { year, cell, lineWidth: 0.8, colorOf });
   }, [width, year, colorOf]);
 
   const rows = Array.from({ length: 31 }, (_, i) => i + 1);
