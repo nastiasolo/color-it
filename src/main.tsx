@@ -1,4 +1,5 @@
 import '@fontsource-variable/onest';
+import '@fontsource/great-vibes';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';

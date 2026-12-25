@@ -55,7 +55,7 @@ export function TrackerPage({ tracker, year, today }: { tracker: Tracker; year: 
         </div>
       </nav>
       <SyncStatus />
-      <h1>{tracker.name}</h1>
+      <h1 className="tracker-name">{tracker.name}</h1>
 
       <ul className="legend">
         {legend.map((o) => (

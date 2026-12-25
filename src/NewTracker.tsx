@@ -22,7 +22,7 @@ export function ChooseTemplate() {
         {TEMPLATES.map((t) => (
           <li key={t.slug}>
             <Link href={`/new/${t.slug}`} className="template">
-              <span className="template-name">{t.name}</span>
+              <span className="template-name tracker-name">{t.name}</span>
               <span className="swatches">
                 {t.legend.map((o) => (
                   <Swatch key={o.label} color={o.color} />

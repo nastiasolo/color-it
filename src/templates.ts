@@ -17,14 +17,14 @@ export const TEMPLATES: Template[] = [
     ],
   },
   {
-    slug: 'job',
-    name: 'Days I Wanted to Quit My Job',
+    slug: 'steps',
+    name: 'Step Counter',
     legend: [
-      { label: 'I actually like my job', color: '#f58a5b' },
-      { label: 'I need a vacation', color: '#58ad54' },
-      { label: "I can't do this anymore", color: '#f5dc3d' },
-      { label: 'Mentally handed in my resignation', color: '#4fa9e0' },
-      { label: 'Day off', color: '#2c2a2d' },
+      { label: 'Under 3,000', color: '#f3b6c0' },
+      { label: '3,000–5,999', color: '#f2a93b' },
+      { label: '6,000–9,999', color: '#b9cf5a' },
+      { label: '10,000–14,999', color: '#58ad54' },
+      { label: '15,000+', color: '#2f7350' },
     ],
   },
   {

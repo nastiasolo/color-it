@@ -25,7 +25,7 @@ export function TrackerCard({ tracker, today, marks, onMark, handle }: Props) {
       <MiniYear year={Number(today.slice(0, 4))} colorOf={colorOf} />
       <div className="card-body">
         <div className="card-top">
-          <Link href={`/trackers/${tracker.id}`} className="card-name">
+          <Link href={`/trackers/${tracker.id}`} className="card-name tracker-name">
             {tracker.name}
           </Link>
           {handle}

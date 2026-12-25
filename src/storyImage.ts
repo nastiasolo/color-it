@@ -12,6 +12,8 @@ const DAY_LABELS = 46;
 const MONTH_LABELS = 40;
 const GRID = { width: CELL * 12, height: CELL * 31 };
 const FAMILY = "'Onest Variable', system-ui, sans-serif";
+/** Tracker names look written by hand, as on the screens. */
+const NAME_FAMILY = "'Great Vibes', 'Onest Variable', cursive";
 
 export interface Story {
   name: string;
@@ -59,7 +61,10 @@ function largest<T>(max: number, min: number, layout: (size: number) => T, fits:
 export async function makeStoryImage({ name, year, legend, colorOf }: Story): Promise<Blob> {
   // The canvas does not wait for fonts, and each alphabet is a separate file.
   const text = [name, ...legend.map((o) => o.label), ...MONTHS, '0123456789 Color It'].join(' ');
-  await Promise.all([400, 500, 700].map((weight) => document.fonts.load(`${weight} 30px ${FAMILY}`, text)));
+  await Promise.all([
+    document.fonts.load(`400 30px ${NAME_FAMILY}`, name),
+    ...[400, 500].map((weight) => document.fonts.load(`${weight} 30px ${FAMILY}`, text)),
+  ]);
 
   const canvas = document.createElement('canvas');
   canvas.width = WIDTH;
@@ -70,10 +75,10 @@ export async function makeStoryImage({ name, year, legend, colorOf }: Story): Pr
   ctx.textBaseline = 'middle';
 
   const title = largest(
-    76,
-    44,
+    120,
+    64,
     (size) => {
-      ctx.font = `700 ${size}px ${FAMILY}`;
+      ctx.font = `400 ${size}px ${NAME_FAMILY}`;
       return wrap(ctx, name, WIDTH - MARGIN * 2);
     },
     (lines) => lines.length <= 2,
@@ -84,7 +89,7 @@ export async function makeStoryImage({ name, year, legend, colorOf }: Story): Pr
   let y = Math.max(SAFE, (HEIGHT - total) / 2);
 
   ctx.fillStyle = INK;
-  ctx.font = `700 ${title.size}px ${FAMILY}`;
+  ctx.font = `400 ${title.size}px ${NAME_FAMILY}`;
   title.result.forEach((line, i) => ctx.fillText(line, MARGIN, y + titleLine * (i + 0.5)));
   y += titleHeight;
   ctx.fillStyle = '#6f675f';

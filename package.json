@@ -20,6 +20,7 @@
     "@dnd-kit/sortable": "^10.0.0",
     "@dnd-kit/utilities": "^3.2.2",
     "@fontsource-variable/onest": "^5.3.2",
+    "@fontsource/great-vibes": "^5.3.1",
     "@supabase/supabase-js": "^2.121.0",
     "@tanstack/query-async-storage-persister": "^5.108.9",
     "@tanstack/react-query": "^5.108.9",
