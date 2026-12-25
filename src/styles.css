@@ -1,0 +1,115 @@
+:root {
+  --paper: #fbf7ee;
+  --ink: #2b2724;
+  --muted: #6f675f;
+  --rule: #d9d0c0;
+  --focus: #1769aa;
+  --error: #a82a22;
+  color-scheme: light;
+  font-family: 'Onest Variable', system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; }
+
+button { font: inherit; color: inherit; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
+
+main {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: calc(20px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom)) 8px;
+}
+
+header { padding-left: 8px; }
+
+h1 { margin: 0; font-size: 1.75rem; font-weight: 750; line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; overflow-wrap: anywhere; }
+
+.year-label { margin: 4px 0 0; color: var(--muted); }
+
+.legend { list-style: none; margin: 16px 0 12px; padding: 0 0 0 5px; display: grid; gap: 2px; font-size: 0.9375rem; }
+.legend li { display: flex; align-items: center; gap: 8px; }
+
+.swatch { width: 28px; height: 28px; flex: none; }
+
+.year { display: grid; grid-template-columns: 24px 1fr; }
+
+.year-months {
+  grid-column: 1 / -1;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  margin: 0 -6px;
+  padding: calc(8px + env(safe-area-inset-top)) 6px 6px 30px;
+  background: var(--paper);
+  font-size: 0.6875rem;
+  font-weight: 550;
+  text-align: center;
+}
+
+.year-days { display: grid; grid-template-rows: repeat(31, 1fr); font-size: 0.6875rem; font-variant-numeric: tabular-nums; }
+.year-days span { display: flex; align-items: center; justify-content: flex-end; padding-right: 7px; }
+
+.year-body { position: relative; aspect-ratio: 12 / 31; }
+.year-body canvas { position: absolute; left: -4px; top: -4px; width: calc(100% + 8px); height: calc(100% + 8px); }
+
+.year-cells { position: absolute; inset: 0; display: grid; grid-template: repeat(31, 1fr) / repeat(12, 1fr); }
+.year-cells button { min-width: 0; min-height: 0; padding: 0; border: 0; background: none; cursor: pointer; }
+.year-cells button:disabled { cursor: default; }
+.year-cells button[aria-current] { box-shadow: 0 0 0 2px var(--ink); z-index: 1; }
+
+.sheet {
+  width: 100%;
+  max-width: 480px;
+  max-height: 85dvh;
+  margin: auto auto 0;
+  padding: 0;
+  border: 0;
+  border-radius: 16px 16px 0 0;
+  background: var(--paper);
+  color: inherit;
+}
+.sheet::backdrop { background: rgb(43 39 36 / 0.4); }
+.sheet-inner { display: grid; padding: 20px 12px calc(16px + env(safe-area-inset-bottom)); }
+.sheet h2 { margin: 0 8px 10px; font-size: 1.125rem; font-weight: 650; }
+.sheet button { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 6px 8px; border: 0; border-radius: 8px; background: none; text-align: left; cursor: pointer; }
+.sheet button[aria-pressed='true'] { background: #eee6d6; font-weight: 600; }
+.sheet .clear { margin-top: 6px; color: var(--muted); }
+
+.auth { min-height: 100dvh; display: grid; align-content: center; gap: 24px; padding-inline: 24px; }
+.auth h1 { font-size: 2.5rem; }
+.auth p { margin: 0; line-height: 1.45; text-wrap: pretty; overflow-wrap: anywhere; }
+.auth form { display: grid; gap: 10px; }
+.auth label { font-weight: 600; }
+
+.auth input {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 14px;
+  border: 1.5px solid var(--ink);
+  border-radius: 8px;
+  background: #fffdf8;
+  color: inherit;
+  font: inherit;
+  font-size: 1.125rem;
+}
+.auth input[aria-invalid='true'] { border-color: var(--error); }
+.auth .code { font-size: 1.5rem; font-variant-numeric: tabular-nums; letter-spacing: 0.3em; }
+.auth .error { color: var(--error); }
+
+.primary { min-height: 52px; margin-top: 6px; border: 0; border-radius: 8px; background: var(--ink); color: var(--paper); font-weight: 600; cursor: pointer; }
+.primary:disabled { opacity: 0.6; cursor: default; }
+
+.quiet { min-height: 44px; padding: 0 8px; border: 0; background: none; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.quiet:disabled { text-decoration: none; cursor: default; }
+
+.auth-actions { display: flex; flex-wrap: wrap; justify-content: space-between; margin-inline: -8px; }
+
+.home-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.empty { margin: 48px 8px; color: var(--muted); line-height: 1.45; overflow-wrap: anywhere; }
