@@ -89,7 +89,12 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            [_ in never]: never
+            "reorder_trackers":
+{ Args: { "p_ids": (string)[] }; Returns: undefined
+                           },
+"save_tracker":
+{ Args: { "p_create"?: boolean,"p_id": string,"p_name": string,"p_options": Json,"p_removed"?: (string)[] }; Returns: undefined
+                           }
           }
           Enums: {
             [_ in never]: never

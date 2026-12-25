@@ -1,6 +1,6 @@
 import type { Session } from '@supabase/supabase-js';
 import { useEffect, useState } from 'react';
-import { Home } from './Home';
+import { SignedIn } from './SignedIn';
 import { SignIn } from './SignIn';
 import { supabase } from './supabase';
 
@@ -14,5 +14,5 @@ export function App() {
   }, []);
 
   if (session === undefined) return null;
-  return session ? <Home key={session.user.id} email={session.user.email ?? ''} /> : <SignIn />;
+  return session ? <SignedIn key={session.user.id} email={session.user.email ?? ''} /> : <SignIn />;
 }

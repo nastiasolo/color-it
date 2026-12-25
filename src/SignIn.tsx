@@ -80,6 +80,7 @@ export function SignIn() {
           <label htmlFor="email">Email</label>
           <input
             id="email"
+            className="input"
             type="email"
             autoComplete="email"
             required
@@ -99,7 +100,7 @@ export function SignIn() {
           <label htmlFor="code">Code</label>
           <input
             id="code"
-            className="code"
+            className="input code"
             inputMode="numeric"
             autoComplete="one-time-code"
             autoFocus
