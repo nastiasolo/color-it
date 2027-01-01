@@ -217,6 +217,15 @@ nav.bar { margin-bottom: 8px; }
 }
 .update button { min-height: 44px; padding: 0 14px; border: 0; border-radius: 6px; background: var(--paper); color: var(--ink); font-weight: 600; cursor: pointer; }
 
-.story-preview { display: grid; place-items: center; height: min(52dvh, 480px); }
+.stats { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.stats li { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 2px 8px; margin-left: -3px; }
+.stats-days { font-weight: 600; font-variant-numeric: tabular-nums; }
+.stats-bar { grid-column: 2 / -1; position: relative; height: 12px; min-width: 0; }
+.stats-bar canvas { position: absolute; left: -2px; top: -2px; width: calc(100% + 4px); height: calc(100% + 4px); }
+
+.toggle { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; cursor: pointer; }
+.toggle input { width: 22px; height: 22px; margin: 0; accent-color: var(--ink); cursor: pointer; }
+
+.story-preview { display: grid; place-items: center; height: min(46dvh, 480px); }
 .story-preview img { width: auto; height: 100%; min-height: 0; border: 1px solid var(--rule); border-radius: 8px; }
 .delete-account { justify-self: center; color: var(--error); }

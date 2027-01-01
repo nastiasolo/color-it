@@ -10,7 +10,9 @@ A mobile-first app for colouring in your year, one day at a time. Terms are defi
 
 | <img src="docs/screenshots/templates.png" width="240" alt="List of ready-made tracker ideas"> | <img src="docs/screenshots/edit.png" width="240" alt="Form with the tracker's name and colors"> | <img src="docs/screenshots/share.png" width="240" alt="Picture of the year ready to share"> |
 | :---: | :---: | :---: |
-| **New tracker.** Start from scratch or from one of six ideas, such as coffee, mood or sleep. | **Your own colors.** Rename a tracker and set up to 12 colors with their meanings. Removed colors stay on past days. | **Share.** Turn the year into a picture sized for Stories. Phones open the share menu, computers download the file. |
+| **New tracker.** Start from scratch or from one of six ideas, such as coffee, mood or sleep. | **Your own colors.** Rename a tracker and set up to 12 colors with their meanings. Removed colors stay on past days. | **Share.** Turn the year into a picture sized for Stories. Phones open the share menu, computers download the file. Day counts can be added to the picture. |
+
+**Stats** on a tracker's page shows how many days of the open year each color was used.
 
 Sign-in needs only an email address: the app sends a 6-digit code, so there is no password.
 

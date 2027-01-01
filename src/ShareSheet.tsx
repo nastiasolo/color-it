@@ -9,7 +9,9 @@ function canShareFile(file: File): boolean {
 /** Opens as soon as it is rendered. The picture is made first, because sharing must start right from the tap. */
 export function ShareSheet({ story, onClose }: { story: Story; onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const [picture, setPicture] = useState<{ file: File; url: string } | null>(null);
+  const [picture, setPicture] = useState<{ file: File; url: string; withCounts: boolean } | null>(null);
+  // Off every time: the counts can be personal, so they are added on purpose.
+  const [withCounts, setWithCounts] = useState(false);
   const [failed, setFailed] = useState(false);
   // The picture shows the moment Share was tapped, even if data reloads meanwhile.
   const [fixed] = useState(story);
@@ -23,11 +25,11 @@ export function ShareSheet({ story, onClose }: { story: Story; onClose: () => vo
   useEffect(() => {
     let url: string | undefined;
     let closed = false;
-    makeStoryImage(fixed).then(
+    makeStoryImage(fixed, withCounts).then(
       (blob) => {
         if (closed) return;
         url = URL.createObjectURL(blob);
-        setPicture({ file: new File([blob], storyFileName(fixed.name, fixed.year), { type: 'image/png' }), url });
+        setPicture({ file: new File([blob], storyFileName(fixed.name, fixed.year), { type: 'image/png' }), url, withCounts });
       },
       () => !closed && setFailed(true),
     );
@@ -35,7 +37,10 @@ export function ShareSheet({ story, onClose }: { story: Story; onClose: () => vo
       closed = true;
       if (url) URL.revokeObjectURL(url);
     };
-  }, [fixed]);
+  }, [fixed, withCounts]);
+
+  // After the switch is tapped, the old picture stays on screen but cannot be shared.
+  const ready = picture?.withCounts === withCounts;
 
   const share = async (file: File) => {
     try {
@@ -64,6 +69,17 @@ export function ShareSheet({ story, onClose }: { story: Story; onClose: () => vo
             !failed && <p role="status">Drawing…</p>
           )}
         </div>
+        <label className="toggle">
+          <input
+            type="checkbox"
+            checked={withCounts}
+            onChange={(e) => {
+              setFailed(false);
+              setWithCounts(e.target.checked);
+            }}
+          />
+          Show day counts
+        </label>
         {failed && (
           <p className="error" role="alert">
             Couldn't share the picture. Close this and try again.
@@ -71,8 +87,12 @@ export function ShareSheet({ story, onClose }: { story: Story; onClose: () => vo
         )}
         {picture &&
           (canShareFile(picture.file) ? (
-            <button type="button" className="primary" onClick={() => share(picture.file)}>
+            <button type="button" className="primary" disabled={!ready} onClick={() => share(picture.file)}>
               Share picture
+            </button>
+          ) : !ready ? (
+            <button type="button" className="primary" disabled>
+              Download picture
             </button>
           ) : (
             <a className="primary" href={picture.url} download={picture.file.name}>

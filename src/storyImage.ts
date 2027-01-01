@@ -1,6 +1,7 @@
 import { type Day, MONTHS } from './calendar';
 import { INK, drawYear } from './drawYear';
 import { paintMark } from './marker';
+import { formatDays } from './stats';
 
 const WIDTH = 1080;
 const HEIGHT = 1920;
@@ -10,6 +11,9 @@ const SAFE = 230;
 const CELL = 38;
 const DAY_LABELS = 46;
 const MONTH_LABELS = 40;
+/** Size and line height of a day count, relative to the label above it. */
+const COUNT_SIZE = 0.85;
+const COUNT_LINE = 1.1;
 const GRID = { width: CELL * 12, height: CELL * 31 };
 const FAMILY = "'Onest Variable', system-ui, sans-serif";
 /** Tracker names look written by hand, as on the screens. */
@@ -18,7 +22,9 @@ const NAME_FAMILY = "'Caveat Variable', 'Onest Variable', cursive";
 export interface Story {
   name: string;
   year: number;
-  legend: { label: string; color: string }[];
+  legend: { label: string; color: string; days: number }[];
+  /** How much of the year is coloured, in words. */
+  summary: string;
   colorOf: (day: Day) => string | undefined;
 }
 
@@ -57,10 +63,16 @@ function largest<T>(max: number, min: number, layout: (size: number) => T, fits:
   return { size, result };
 }
 
-/** A 1080×1920 picture of one year, laid out like a page: grid on the left, Legend on the right. */
-export async function makeStoryImage({ name, year, legend, colorOf }: Story): Promise<Blob> {
+/**
+ * A 1080×1920 picture of one year, laid out like a page: grid on the left, Legend on the right.
+ * `withCounts` adds the number of days under each Option and the summary next to the year.
+ */
+export async function makeStoryImage(
+  { name, year, legend, summary, colorOf }: Story,
+  withCounts: boolean,
+): Promise<Blob> {
   // The canvas does not wait for fonts, and each alphabet is a separate file.
-  const text = [name, ...legend.map((o) => o.label), ...MONTHS, '0123456789 Color It'].join(' ');
+  const text = [name, ...legend.map((o) => o.label), ...MONTHS, summary, '0123456789 days · Color It'].join(' ');
   await Promise.all([
     document.fonts.load(`600 30px ${NAME_FAMILY}`, name),
     ...[400, 500].map((weight) => document.fonts.load(`${weight} 30px ${FAMILY}`, text)),
@@ -94,7 +106,7 @@ export async function makeStoryImage({ name, year, legend, colorOf }: Story): Pr
   y += titleHeight;
   ctx.fillStyle = '#6f675f';
   ctx.font = `400 38px ${FAMILY}`;
-  ctx.fillText(String(year), MARGIN, y + 32);
+  ctx.fillText(withCounts ? `${year} · ${summary}` : String(year), MARGIN, y + 32);
   y += 64 + 36;
 
   const gridX = MARGIN + DAY_LABELS;
@@ -122,13 +134,13 @@ export async function makeStoryImage({ name, year, legend, colorOf }: Story): Pr
       ctx.font = `400 ${size}px ${FAMILY}`;
       return legend.map((o) => {
         const lines = wrap(ctx, o.label, WIDTH - MARGIN - labelX);
-        return { ...o, lines, height: Math.max(swatch, lines.length * size * 1.25) + size };
+        const count = withCounts ? size * COUNT_LINE : 0;
+        return { ...o, lines, height: Math.max(swatch, lines.length * size * 1.25 + count) + size };
       });
     },
     (rows) => rows.reduce((sum, r) => sum + r.height, 0) <= GRID.height,
   );
   const labelLine = labels.size * 1.25;
-  ctx.font = `400 ${labels.size}px ${FAMILY}`;
   let rowY = y;
   for (const row of labels.result) {
     ctx.strokeStyle = INK;
@@ -136,8 +148,15 @@ export async function makeStoryImage({ name, year, legend, colorOf }: Story): Pr
     ctx.strokeRect(legendX, rowY, swatch, swatch);
     paintMark(ctx, { x: legendX, y: rowY, w: swatch, h: swatch }, row.color, row.color);
     ctx.fillStyle = INK;
+    ctx.font = `400 ${labels.size}px ${FAMILY}`;
     const first = rowY + Math.max(swatch / 2, labelLine / 2);
     row.lines.forEach((line, i) => ctx.fillText(line, labelX, first + i * labelLine));
+    if (withCounts) {
+      ctx.fillStyle = '#6f675f';
+      ctx.font = `400 ${labels.size * COUNT_SIZE}px ${FAMILY}`;
+      const lastBottom = first + (row.lines.length - 0.5) * labelLine;
+      ctx.fillText(formatDays(row.days), labelX, lastBottom + (labels.size * COUNT_LINE) / 2);
+    }
     rowY += row.height;
   }
 

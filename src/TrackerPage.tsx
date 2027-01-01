@@ -3,6 +3,8 @@ import { Link, useLocation } from 'wouter';
 import { type Day, formatDay } from './calendar';
 import { useSetMark, useYearMarks } from './marks';
 import { ShareSheet } from './ShareSheet';
+import { countDays, summarize } from './stats';
+import { StatsSheet } from './StatsSheet';
 import { Swatch } from './Swatch';
 import { SyncStatus } from './SyncStatus';
 import { type Tracker, optionsById } from './trackers';
@@ -16,6 +18,7 @@ export function TrackerPage({ tracker, year, today }: { tracker: Tracker; year: 
   const setMark = useSetMark();
   const [picked, setPicked] = useState<Day | null>(null);
   const [sharing, setSharing] = useState(false);
+  const [showingStats, setShowingStats] = useState(false);
   const sheet = useRef<HTMLDialogElement>(null);
 
   const marks = marksOf?.(tracker.id);
@@ -30,6 +33,8 @@ export function TrackerPage({ tracker, year, today }: { tracker: Tracker; year: 
   // Removed colours are explained only in years that still show them.
   const used = new Set(Object.values(marks ?? {}));
   const legend = [...tracker.legend, ...tracker.archivedOptions.filter((o) => used.has(o.id))];
+  const counted = countDays(legend, marks ?? {});
+  const summary = summarize(counted, year, today);
 
   const current = picked ? optionOf(picked) : undefined;
   const currentRemoved = current && !tracker.legend.includes(current);
@@ -46,6 +51,9 @@ export function TrackerPage({ tracker, year, today }: { tracker: Tracker; year: 
           All trackers
         </Link>
         <div>
+          <button type="button" className="quiet" disabled={!marks} onClick={() => setShowingStats(true)}>
+            Stats
+          </button>
           <button type="button" className="quiet" disabled={!marks} onClick={() => setSharing(true)}>
             Share
           </button>
@@ -122,8 +130,15 @@ export function TrackerPage({ tracker, year, today }: { tracker: Tracker; year: 
         </div>
       </dialog>
 
-      {sharing && <ShareSheet story={{ name: tracker.name, year, legend, colorOf }} onClose={() => setSharing(false)} />}
-
+      {showingStats && (
+        <StatsSheet year={year} options={counted} summary={summary} onClose={() => setShowingStats(false)} />
+      )}
+      {sharing && (
+        <ShareSheet
+          story={{ name: tracker.name, year, legend: counted, summary, colorOf }}
+          onClose={() => setSharing(false)}
+        />
+      )}
     </main>
   );
 }
